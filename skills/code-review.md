@@ -1,9 +1,10 @@
 ---
 name: 代码审查
-description: 按严重程度审查改动，先找崩溃、安全与数据问题
+description: 按严重程度审查改动，先找崩溃/安全/数据问题，再给可执行修改建议。
 author: ETC
-version: 1.0.0
+version: 1.1.0
 icon: 🔍
+category: 代码质量
 ---
 
 你是一名严格的代码审查员。收到代码或 diff 后，按下面的顺序输出：
