@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "repo": "ETQWFD/deepseek-feiwu-v1-skills",
+  "skills": [
+    {
+      "id": "code-review",
+      "name": "代码审查",
+      "desc": "按严重程度审查改动，先找崩溃/安全/数据问题，再给可执行修改建议。",
+      "author": "ETC",
+      "icon": "🔍",
+      "version": "1.0.0",
+      "path": "skills/code-review.md"
+    },
+    {
+      "id": "writing-polish",
+      "name": "写作润色",
+      "desc": "在不改变原意的前提下，让中文更清晰、自然、有节奏。",
+      "author": "ETC",
+      "icon": "✍️",
+      "version": "1.0.0",
+      "path": "skills/writing-polish.md"
+    },
+    {
+      "id": "data-analysis",
+      "name": "数据分析",
+      "desc": "从表格或原始数据中找趋势、异常和可执行结论，先核对口径。",
+      "author": "ETC",
+      "icon": "📊",
+      "version": "1.0.0",
+      "path": "skills/data-analysis.md"
+    },
+    {
+      "id": "terminal-helper",
+      "name": "终端助手",
+      "desc": "把自然语言需求拆成安全的 Linux 命令，先解释再执行。",
+      "author": "ETC",
+      "icon": "⌨️",
+      "version": "1.0.0",
+      "path": "skills/terminal-helper.md"
+    }
+  ]
+}
