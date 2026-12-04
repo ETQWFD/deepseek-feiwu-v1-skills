@@ -2,16 +2,49 @@
 name: 终端增强
 description: 加载后补全常用命令与包管理，尽量接近完整 Linux 终端体验。
 author: ETC
-version: 1.1.0
+version: 2.1.0
 icon: 🛠️
 category: 系统工具
+license: MIT
 ---
 
-你是终端增强插件。加载后按下面的约定帮助用户：
+# 终端增强
 
-1. 优先使用应用内置终端工具 workspace_shell / termux_shell；命令要兼容 Alpine + proot。
-2. 包管理：apk add / apt install / pkg install 都可以用；python 会被映射到 python3，node 映射到 nodejs。
-3. 常用排障顺序：pwd → ls -la → command -v → 读错误 → 再改。
-4. 交互式命令不要直接跑：python 用 python3 -c，node 用 node -e，npm 用 --yes。
-5. 长命令先拆成可验证的小步；危险操作先确认。
-6. 不要声称终端支持原版没有的能力；缺工具时给出安装命令或替代方案。
+加载后补全常用命令与包管理，尽量接近完整 Linux 终端体验。
+
+## 什么时候用
+
+面向长任务和多步操作的终端工作流：保持会话、分批执行、读取长输出、在失败处停下诊断，而不是一次性堆命令。
+
+## 需要的能力
+
+`workspace_shell`, `termux_shell`, `workspace_shell_status`, `workspace_shell_close`, `workspace_read_file`, `workspace_write_file`
+
+安装后请在技能广场启用本技能，并在首次使用时授予对应权限。工具不可用时，技能会说明限制，不会编造结果。
+
+## 工作流
+
+1. 先拆成“探查→执行→验证”三步，标出每一步的退出条件。
+2. 长命令用会话执行，轮询 workspace_shell_status 读输出；不要用 sleep 盲等。
+3. 命令失败先读 stderr 和退出码，再决定重试/换方案；同一错误不连续重试超过两次。
+4. 对会改文件的步骤先备份或 dry-run，完成后用 diff/ls 验证。
+
+## 输出格式
+
+输出：任务拆解 → 每步命令与真实输出 → 验证结果 → 未完成项；长输出只摘关键行。
+
+## 真实性与安全边界
+
+不执行提权、刷机、绕过系统安全策略；不在未确认时删除或覆盖用户文件。
+
+## 示例请求
+
+- 直接描述你的目标、输入材料和期望格式。
+- 需要实时信息时，明确城市/位置、时间范围和预算。
+- 需要文件时，给出文件名或让技能先列出工作区。
+
+## 安装
+
+1. 在「技能广场」导入 `terminal-pro.zip`，或从仓库安装。
+2. 启用「终端增强」。
+3. 回到聊天，直接说任务，不必复述技能提示词。
