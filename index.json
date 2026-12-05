@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 5,
   "repo": "ETQWFD/deepseek-feiwu-v1-skills",
   "updated": "2026-12-05",
   "skills": [
@@ -212,26 +212,26 @@
     },
     {
       "id": "ppt-outline",
-      "name": "PPT 大纲",
-      "desc": "把主题拆成可讲的 PPT 结构，每页有观点、证据和讲述提示。",
-      "name_en": "PPT Outline",
-      "name_ja": "PPT 構成",
-      "name_tw": "PPT 大綱",
-      "desc_en": "Turn a topic into a presentable PPT structure with a point, evidence and speaker note per slide.",
-      "desc_ja": "テーマを発表可能な PPT 構成に。各ページに主張・根拠・話すヒント。",
-      "desc_tw": "把主題拆成可講的 PPT 結構，每頁有觀點、證據和講述提示。",
+      "name": "PPT 制作",
+      "desc": "把主题做成真实可打开的 .pptx：封面、每页观点、证据和讲述提示，直接保存到工作区。",
+      "name_en": "PPT Builder",
+      "name_ja": "PPT 作成",
+      "name_tw": "PPT 製作",
+      "desc_en": "Build a real openable .pptx with cover, one point per slide, evidence and speaker cues.",
+      "desc_ja": "表紙・各ページの主張・根拠・話すヒントを含む、実際に開ける .pptx を作成。",
+      "desc_tw": "把主題做成真實可開啟的 .pptx：封面、每頁觀點、證據和講述提示，直接儲存到工作區。",
       "author": "ETC",
       "icon": "📑",
-      "version": "3.0",
-      "category": "内容创作",
+      "version": "4.0",
+      "category": "办公效率",
       "path": "skills/ppt-outline.md",
       "zip": "skills/ppt-outline.zip",
-      "manual": "安装后在插件市场启用「PPT 大纲」。直接用自然语言描述任务；涉及定位/文件/终端/GitHub/宠物时，按提示先授权对应工具。工具结果才是事实来源，查不到会明确说明。",
+      "manual": "安装后直接说“做一份关于X的PPT”；AI 会调用 ppt_create 生成 .pptx 并给出路径。",
       "license": "MIT License (Copyright 2026 ETC)",
       "tools": [
+        "ppt_create",
         "read_file",
-        "write_file",
-        "web_search"
+        "write_file"
       ]
     },
     {
